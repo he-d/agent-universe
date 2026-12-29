@@ -401,3 +401,7 @@ On a weak Intel UHD graphics chip the `stress` scene with 12 stars and 40 planet
 | `reporter/universe_reporter.py` | Reporter and Claude Code hooks for the development machines |
 | `tools/simulate.py` | Test traffic |
 | `docs/` | Demo video and preview for this README |
+
+## License
+
+[MIT](LICENSE)
