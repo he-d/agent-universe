@@ -1,0 +1,37 @@
+# Runs the Agent Universe broker and dashboard:  docker compose up -d
+# The values below can be overridden in a .env file next to this file (see .env.example).
+services:
+  agent-universe:
+    build: .
+    restart: unless-stopped
+    ports:
+      # Reachable from this computer only. AU_BIND_IP=0.0.0.0 opens it to your local network.
+      - "${AU_BIND_IP:-127.0.0.1}:${AU_PUBLISHED_PORT:-8090}:8090"
+    environment:
+      AU_TOKEN: "${AU_TOKEN:-}"
+      AU_SESSION_TTL: "${AU_SESSION_TTL:-21600}"
+      AU_ALLOWED_ORIGINS: "${AU_ALLOWED_ORIGINS:-}"
+      AU_ALLOWED_HOSTS: "${AU_ALLOWED_HOSTS:-}"
+      AU_MAX_CLIENTS: "${AU_MAX_CLIENTS:-64}"
+      AU_LOG_LEVEL: "${AU_LOG_LEVEL:-info}"
+      # Only shown in the startup log, because the address inside the container is not reachable.
+      AU_PUBLIC_URL: "http://localhost:${AU_PUBLISHED_PORT:-8090}/"
+    volumes:
+      - data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 128m
+    pids_limit: 32
+    logging:
+      driver: json-file
+      options:
+        max-size: "2m"
+        max-file: "2"
+
+volumes:
+  data:

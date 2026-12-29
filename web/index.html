@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#02030a">
+  <meta name="description" content="Agent Universe – a real-time dashboard for your coding-agent sessions.">
+  <title>Agent Universe</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/hud.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <canvas id="universe" class="universe" role="img" aria-label="Agent universe: every session is a star, its sub-agents orbit it as planets."></canvas>
+
+  <div id="hud" class="hud">
+    <svg id="leaders" class="leaders" aria-hidden="true" focusable="false"></svg>
+    <div id="labels" class="labels" role="list" aria-label="Sessions"></div>
+
+    <header id="brand" class="panel brand" title="Keys: H HUD · F fullscreen · D demo · R camera">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <ellipse cx="16" cy="16" rx="13.5" ry="6.2" transform="rotate(-24 16 16)" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1"/>
+        <circle cx="16" cy="16" r="4.2" fill="currentColor"/>
+        <circle cx="27.4" cy="10.6" r="1.9" fill="currentColor" fill-opacity=".85"/>
+      </svg>
+      <div class="brand-text">
+        <h1 class="brand-name">Agent Universe</h1>
+        <p id="conn" class="conn" data-state="connecting"><span class="conn-dot" aria-hidden="true"></span><span id="conn-text">Connecting …</span></p>
+      </div>
+    </header>
+
+    <dl id="stats" class="panel stats" aria-label="Overview">
+      <div class="stat"><dt>Hosts</dt><dd data-stat="hosts">0</dd></div>
+      <div class="stat"><dt>Sessions</dt><dd data-stat="sessions">0</dd></div>
+      <div class="stat stat-working"><dt>working</dt><dd data-stat="working">0</dd></div>
+      <div class="stat stat-waiting"><dt>waiting</dt><dd data-stat="waiting">0</dd></div>
+      <div class="stat"><dt>Sub-agents</dt><dd data-stat="agents">0</dd></div>
+      <div class="stat stat-tasks"><dt><span class="long">completed tasks</span><span class="short">done</span></dt><dd data-stat="tasks">0</dd></div>
+    </dl>
+
+    <div id="banner" class="panel banner" role="status" aria-live="polite"></div>
+
+    <section id="legend-panel" class="panel legend is-empty" aria-label="Hosts">
+      <h2 class="panel-title">Hosts</h2>
+      <ul id="legend" class="legend-list"></ul>
+    </section>
+
+    <section id="ticker-panel" class="panel ticker" aria-label="Events">
+      <h2 class="panel-title">Events</h2>
+      <ol id="ticker" class="ticker-list"></ol>
+    </section>
+
+    <aside id="card" class="card" hidden></aside>
+
+    <section id="empty" class="empty" hidden>
+      <div class="empty-inner">
+        <svg class="empty-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <ellipse cx="16" cy="16" rx="13.5" ry="6.2" transform="rotate(-24 16 16)" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width=".8"/>
+          <circle cx="16" cy="16" r="3.6" fill="currentColor"/>
+        </svg>
+        <h2 id="empty-title" class="empty-title">No stars in the sky yet</h2>
+        <p id="empty-text" class="empty-text"></p>
+        <pre class="empty-code"><code id="empty-code"></code></pre>
+        <div class="empty-actions">
+          <button id="empty-demo" type="button" class="btn btn-primary">Watch the demo</button>
+        </div>
+        <p class="empty-keys"><kbd>H</kbd> HUD <kbd>F</kbd> Fullscreen <kbd>D</kbd> Demo <kbd>R</kbd> Camera</p>
+      </div>
+    </section>
+
+    <div id="notice" class="panel notice" role="status" hidden>
+      <span id="notice-text"></span>
+      <button id="notice-close" type="button" class="notice-close" aria-label="Close notice">×</button>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <pre id="debug" class="debug" hidden></pre>
+  </div>
+
+  <div id="fatal" class="fatal" hidden>
+    <strong>The dashboard could not start.</strong>
+    <span></span>
+  </div>
+
+  <div id="boot" class="boot">
+    <div class="boot-inner">
+      <strong>Agent Universe does not start?</strong>
+      <span>The dashboard needs a current browser with JavaScript modules and must be opened through the broker, e.g. <code>http://localhost:8090/</code> – not as a file.</span>
+    </div>
+  </div>
+  <noscript><div class="boot boot-now"><div class="boot-inner"><strong>JavaScript is disabled.</strong><span>Agent Universe requires JavaScript.</span></div></div></noscript>
+</body>
+</html>
